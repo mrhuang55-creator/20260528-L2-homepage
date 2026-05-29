@@ -3,6 +3,8 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  console.log("[System] Main Controller initialized successfully.");
+
   // --- Dynamic Live Clock & Date ---
   const hoursMinSec = document.getElementById("time-main");
   const milliseconds = document.getElementById("time-ms");
@@ -124,6 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.classList.add("active");
       
       const selectedTheme = btn.dataset.theme;
+      console.log(`[Theme Switcher] User changed theme to: ${selectedTheme}`);
       if (selectedTheme === "default") {
         document.body.removeAttribute("data-theme");
       } else {
@@ -172,10 +175,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Handle Command Executions
   const executeCommand = (cmd) => {
+    const cleanedCmd = cmd.toLowerCase().trim();
+    console.log(`[Terminal CLI] Command executed: "${cleanedCmd}"`);
     // 1. Print command in console
     printConsoleLine(cmd, "command-text", true);
-
-    const cleanedCmd = cmd.toLowerCase().trim();
 
     // 2. Process command registry
     setTimeout(() => {
