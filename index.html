@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huang Jhen Yu | Personal Portfolio Dashboard</title>
+  <meta name="description"
+    content="Personal portfolio and time dashboard of Huang Jhen Yu (黃振瑜). Features dynamic animations, live day progress tracking, and interactive CLI.">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Ambient Glow Effects -->
+  <div class="ambient-glow">
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="logo-area" id="logo-container">
+      <div class="logo-icon">H</div>
+      <span class="logo-text">Huang Jhen Yu</span>
+    </div>
+
+    <!-- Theme Switcher Controls -->
+    <div class="theme-controls">
+      <span class="theme-label">Theme</span>
+      <button class="theme-btn btn-cyan active" data-theme="default" title="Default Theme"
+        id="theme-btn-default"></button>
+      <button class="theme-btn btn-aurora" data-theme="aurora" title="Aurora Green" id="theme-btn-aurora"></button>
+      <button class="theme-btn btn-sunset" data-theme="sunset" title="Sunset Glow" id="theme-btn-sunset"></button>
+      <button class="theme-btn btn-cosmic" data-theme="cosmic" title="Cosmic Purple" id="theme-btn-cosmic"></button>
+    </div>
+  </header>
+
+  <!-- Main Showcase Dashboard -->
+  <main>
+
+    <!-- Left Column: Hero & Interactive Console -->
+    <div class="hero-column">
+
+      <!-- Greeting and Bio -->
+      <section class="glass-card greeting-section" id="intro-card">
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          <span>SYSTEM ACTIVE / 系統運行中</span>
+        </div>
+        <h1 class="greeting-title">
+          Hello, <br>
+          <span class="accent-text">Huang Jhen Yu</span>
+        </h1>
+
+        <!-- Typing subtitle carousel -->
+        <div class="typing-sub">
+          <span>I'm a&nbsp;</span>
+          <span id="typing-text">Coding Enthusiast</span>
+          <span class="typing-cursor"></span>
+        </div>
+
+        <p class="about-p">
+          歡迎來到我的個人網站！這裡融合了未來感的<b>玻璃擬態設計</b>、<b>高頻精密即時時鐘</b>與<b>本日度過進度條</b>。我熱衷於以程式碼為媒介，將創意點子轉化為兼具美感與互動性的數位實體。
+        </p>
+      </section>
+
+      <!-- Interactive Command CLI -->
+      <section class="glass-card terminal-card" id="cli-card">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="terminal-title">jhenyu@mainframe:~ - bash</span>
+          <div style="width: 36px;"></div> <!-- spacing helper -->
+        </div>
+
+        <!-- CLI Output Area -->
+        <div class="terminal-body" id="console-output">
+          <!-- Live boot sequences and command logs will be dynamically printed here -->
+        </div>
+
+        <!-- Preset Interactive Buttons -->
+        <div class="interactive-shortcuts" id="cli-shortcuts">
+          <button class="shortcut-btn" data-cmd="help" id="cmd-btn-help">./help</button>
+          <button class="shortcut-btn" data-cmd="about" id="cmd-btn-about">cat about.md</button>
+          <button class="shortcut-btn" data-cmd="skills" id="cmd-btn-skills">sh skills.sh</button>
+          <button class="shortcut-btn" data-cmd="time" id="cmd-btn-time">./telemetry</button>
+          <button class="shortcut-btn" data-cmd="clear" id="cmd-btn-clear">clear</button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Right Column: Time Analytics Dashboard & Skill Metrics -->
+    <div class="time-column">
+
+      <!-- Premium Dynamic Clock -->
+      <section class="glass-card clock-card" id="clock-display-card">
+        <div class="time-wrapper">
+          <span class="main-time" id="time-main">00:00:00</span>
+          <span class="ms-time" id="time-ms">.00</span>
+        </div>
+        <div class="date-wrapper">
+          <div class="date-text" id="date-text">2026年05月29日</div>
+          <div class="day-badge" id="day-badge">Friday / 星期五</div>
+        </div>
+        <div class="timezone-text" id="tz-text">
+          <span class="prompt-symbol">🌐</span> Taipei Standard Time (UTC+8)
+        </div>
+      </section>
+
+      <!-- Day Completion Progress Meter -->
+      <section class="glass-card progress-card" id="progress-meter-card">
+        <div class="progress-container">
+          <div class="progress-header">
+            <span class="progress-title">
+              <span class="prompt-symbol">⏳</span> Time Allocation Status
+            </span>
+            <span class="progress-pct" id="progress-pct">0.0000%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-header" style="font-size: 0.75rem; margin-top: 2px;">
+            <span id="progress-text" style="color: var(--text-muted);">Calculating daily trajectory...</span>
+            <span style="color: var(--text-muted);">24h Loop</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Visual Gauge Card -->
+      <section class="glass-card skills-card" id="skills-visual-card">
+        <h3>Mastery Dashboard</h3>
+
+        <div class="skills-grid">
+          <!-- Skill Item 1 -->
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Python Tkinter</span>
+              <span class="skill-value">85%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- Skill Item 2 -->
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Web Development</span>
+              <span class="skill-value">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width: 80%;"></div>
+            </div>
+          </div>
+
+          <!-- Skill Item 3 -->
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">System Scripting</span>
+              <span class="skill-value">75%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width: 75%;"></div>
+            </div>
+          </div>
+
+          <!-- Skill Item 4 -->
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Creative UI/UX</span>
+              <span class="skill-value">90%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width: 90%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Footer Info -->
+  <footer>
+    <div class="footer-content">
+      <span class="footer-text">© 2026 Huang Jhen Yu. Powered by Antigravity Digital Core.</span>
+      <div class="footer-links">
+        <a href="#" class="footer-link"><span class="prompt-symbol">◇</span> Projects</a>
+        <a href="#" class="footer-link"><span class="prompt-symbol">◆</span> Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Execution -->
+  <script src="script.js"></script>
+</body>
+
+</html>
